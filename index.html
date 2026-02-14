@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxia para Mireya</title>
+    <style>
+        body { margin: 0; padding: 0; background: #000; color: #fff; font-family: 'Arial', sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; }
+        #canvas { position: absolute; top: 0; left: 0; z-index: -1; }
+        .mensaje { background: rgba(0, 0, 0, 0.6); padding: 20px; border-radius: 15px; border: 1px solid #ffeb3b; text-align: center; }
+        h1 { color: #ffeb3b; text-shadow: 0 0 15px #fbc02d; margin-bottom: 5px; }
+        p { font-size: 1.2rem; margin-bottom: 20px; }
+        audio { filter: sepia(100%) saturate(300%) brightness(100%) hue-rotate(10deg); width: 250px; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class="mensaje">
+        <h1>Para Mireya 💛</h1>
+        <p>Te amo Tal como eres...</p>
+        <audio id="track" controls autoplay loop>
+            <source src="https://baque2005.github.io/public-files/files/Nach-Tal-como-eres.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        // Efecto Galaxia Original
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const stars = [];
+        for(let i=0; i<400; i++) stars.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: Math.random()*2, speed: Math.random()*0.5});
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'white';
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+                ctx.fill();
+                s.y += s.speed;
+                if(s.y > canvas.height) s.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
